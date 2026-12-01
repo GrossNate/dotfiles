@@ -51,6 +51,9 @@ done
 [[ -d /opt/homebrew/opt/ruby@3.2/bin ]] &&
     path=(/opt/homebrew/opt/ruby@3.2/bin $path)
 
+# Prefer user-installed executables after tool initialization.
+[[ -d "$HOME/.local/bin" ]] && path=("$HOME/.local/bin" $path)
+
 # Remove duplicate PATH entries.
 typeset -U path
 
